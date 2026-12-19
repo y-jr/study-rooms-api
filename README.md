@@ -38,6 +38,35 @@ This project is under construction and is being built in public, one stage at a 
 - [ ] Docker and cloud deployment
 - [ ] Final polish
 
+## Como correr
+
+Na raiz do projeto, cria o ficheiro `.env` a partir do exemplo:
+
+```powershell
+Copy-Item .env.example .env
+```
+
+Depois, inicia o PostgreSQL com Docker Compose:
+
+```powershell
+docker compose up -d
+```
+
+Restaura as dependências e compila a solução:
+
+```powershell
+dotnet restore
+dotnet build
+```
+
+Executa a API:
+
+```powershell
+dotnet run --project .\src\StudyRooms.Api\StudyRooms.Api.csproj
+```
+
+A API estará disponível em `http://localhost:5256`. Em modo de desenvolvimento, a documentação OpenAPI fica disponível em `/openapi/v1.json` e a interface Scalar em `/scalar/v1`. O estado da aplicação pode ser consultado em `/health`.
+
 ## License
 
 MIT — see [LICENSE](LICENSE).
