@@ -38,6 +38,48 @@ This project is under construction and is being built in public, one stage at a 
 - [ ] Docker and cloud deployment
 - [ ] Final polish
 
+## How to run
+
+### Prerequisites
+
+- .NET 10 SDK
+- Docker
+
+From the project root, create the `.env` file from the example.
+
+PowerShell:
+
+```powershell
+Copy-Item .env.example .env
+```
+
+Bash:
+
+```bash
+cp .env.example .env
+```
+
+Start PostgreSQL with Docker Compose:
+
+```bash
+docker compose up -d
+```
+
+Restore the dependencies and build the solution:
+
+```bash
+dotnet restore
+dotnet build
+```
+
+Run the API:
+
+```bash
+dotnet run --project ./src/StudyRooms.Api/StudyRooms.Api.csproj
+```
+
+The API will be available at `http://localhost:5256`. In development mode, the OpenAPI documentation is available at `/openapi/v1.json`, the Scalar interface at `/scalar/v1`, and the application health endpoint at `/health`.
+
 ## License
 
 MIT — see [LICENSE](LICENSE).

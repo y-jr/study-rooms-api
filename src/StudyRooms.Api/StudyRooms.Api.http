@@ -1,6 +1,6 @@
 @StudyRooms.Api_HostAddress = http://localhost:5256
 
-GET {{StudyRooms.Api_HostAddress}}/weatherforecast/
+GET {{StudyRooms.Api_HostAddress}}/health
 Accept: application/json
 
 ###
