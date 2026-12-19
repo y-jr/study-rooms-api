@@ -38,34 +38,47 @@ This project is under construction and is being built in public, one stage at a 
 - [ ] Docker and cloud deployment
 - [ ] Final polish
 
-## Como correr
+## How to run
 
-Na raiz do projeto, cria o ficheiro `.env` a partir do exemplo:
+### Prerequisites
+
+- .NET 10 SDK
+- Docker
+
+From the project root, create the `.env` file from the example.
+
+PowerShell:
 
 ```powershell
 Copy-Item .env.example .env
 ```
 
-Depois, inicia o PostgreSQL com Docker Compose:
+Bash:
 
-```powershell
+```bash
+cp .env.example .env
+```
+
+Start PostgreSQL with Docker Compose:
+
+```bash
 docker compose up -d
 ```
 
-Restaura as dependências e compila a solução:
+Restore the dependencies and build the solution:
 
-```powershell
+```bash
 dotnet restore
 dotnet build
 ```
 
-Executa a API:
+Run the API:
 
-```powershell
-dotnet run --project .\src\StudyRooms.Api\StudyRooms.Api.csproj
+```bash
+dotnet run --project ./src/StudyRooms.Api/StudyRooms.Api.csproj
 ```
 
-A API estará disponível em `http://localhost:5256`. Em modo de desenvolvimento, a documentação OpenAPI fica disponível em `/openapi/v1.json` e a interface Scalar em `/scalar/v1`. O estado da aplicação pode ser consultado em `/health`.
+The API will be available at `http://localhost:5256`. In development mode, the OpenAPI documentation is available at `/openapi/v1.json`, the Scalar interface at `/scalar/v1`, and the application health endpoint at `/health`.
 
 ## License
 

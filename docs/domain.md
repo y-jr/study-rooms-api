@@ -1,33 +1,38 @@
+# Modelo de domínio
+
 ```mermaid
 erDiagram
     Room {
-        Id Id
-        Name string
-        Capacity int
-        Location string
-        OpensAt time
-        ClosesAt time
-        IsActive bool
+        uuid Id PK
+        string Name
+        int Capacity
+        string Location
+        time OpensAt
+        time ClosesAt
+        bool IsActive
     }
 
     Booking {
-        Id Id
-        RoomId Id
-        UserId Id
-        StartsAt datetime
-        EndsAt datetime
-        Status string
-        CreatedAt datetime
+        uuid Id PK
+        uuid RoomId FK
+        uuid UserId FK
+        timestamptz StartsAt
+        timestamptz EndsAt
+        string Status "Confirmed or Cancelled"
+        timestamptz CreatedAt
     }
 
     User {
-        Id Id
-        Email string
-        PasswordHash string
-        Role string
-        CreatedAt datetime
+        uuid Id PK
+        string Email UK
+        string PasswordHash
+        string Role "Student or Admin"
+        timestamptz CreatedAt
     }
 
-    User ||--o{ Booking : "makes"
-    Room ||--o{ Booking : "has"
+    User ||--o{ Booking : makes
+    Room ||--o{ Booking : has
 ```
+
+- Um utilizador faz zero ou mais reservas.
+- Uma sala pode ter zero ou mais reservas.
