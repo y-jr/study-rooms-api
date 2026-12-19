@@ -22,4 +22,4 @@
 7. R07: só o dono ou um admin pode cancelar uma reserva, e só antes do início.
 8. R08: uma reserva cancelada deixa de estar ativa e passa imediatamente a estar disponível para novas reservas no respetivo período.
 9. R09: reservas só podem ser criadas para salas existentes e com identificador de aluno válido.
-10. R10: o início e o fim das reservas são armazenados com informação de fuso horário e apresentados em hora de Lisboa.
+10. R10: um aluno não pode ter duas reservas ativas sobrepostas, mesmo que sejam para salas diferentes.
